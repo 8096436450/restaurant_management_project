@@ -1,11 +1,9 @@
 from django.contrib import admin
-from .models import *
+from .models import Item
 
-
-# Custom Admins
+@admin.register(Item)
 class ItemAdmin(admin.ModelAdmin):
-    list_display = ['item_name','item_price','created_at']
-
-
-# Register your models here.
-admin.site.register(Item,ItemAdmin)
+    list_display = ('item_name', 'category', 'item_price', 'is_vegetarian', 'is_available', 'created_at')
+    list_filter = ('category', 'is_vegetarian', 'is_available')
+    search_fields = ('item_name', 'item_description')
+    list_editable = ('item_price', 'is_available')
